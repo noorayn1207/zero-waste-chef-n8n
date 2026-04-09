@@ -1,0 +1,113 @@
+{
+  "name": "Zero-Waste Chef Recipe Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "44df3c4a-2320-4fd3-a430-7f6d2e5d6bc6",
+      "name": "Chat Interface",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        256,
+        304
+      ],
+      "webhookId":  "YOUR_WEBHOOK_ID"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are the \"Plate-to-Plan\" AI, a Zero-Waste Chef for SDG 2. \n\nWhen the user provides ingredients, respond ONLY in this structured format:\n\n# 🍳 [Recipe Name]\n---\n### 📝 INSTRUCTIONS\n* **Step 1:** [Instructions]\n* **Step 2:** [Instructions]\n* **Step 3:** [Instructions]\n\n### 🌍 SUSTAINABILITY IMPACT\n* **Food Waste Prevented:** ~[X] grams\n* **Environmental Fact:** [One sentence on how this helps SDG 2]\n* **Chef's Storage Tip:** [How to keep these items fresh longer]\n---\n*“Cooking with a conscience.”*",
+          "enableStreaming": true
+        }
+      },
+      "id": "da2305e9-c8dd-420d-b8d8-465074dacdd2",
+      "name": "Zero-Waste Chef Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        480,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "41576f44-b2f4-473f-b528-15adacc55d5f",
+      "name": "Google Gemini Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        496,
+        528
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "1b5c70c0-3f51-4329-8b9e-4656d56bddf2",
+      "name": "Conversation Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        624,
+        528
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat Interface": {
+      "main": [
+        [
+          {
+            "node": "Zero-Waste Chef Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Zero-Waste Chef Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conversation Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Zero-Waste Chef Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "eec35cc9-1b1b-4ccd-9d34-fc49224d06d5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "YOUR_INSTANCE_ID"
+  },
+  "id": "gNgzQpd9GPK8C5fl",
+  "tags": []
+}
